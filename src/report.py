@@ -17,7 +17,7 @@ import pandas as pd
 from src import analytics as an
 from src import charts
 from src.classify import load_labeled
-from src.config import CHARTS_DIR, REPORTS_DIR, get_insights_model_name, setup_logging
+from src.config import CHARTS_DIR, RAW_REVIEWS_CSV, REPORTS_DIR, get_insights_model_name, setup_logging
 from src.insights import AI_LABEL, build_data_block, generate_suggestions
 from src.llm import GeminiClient, LLMClient
 
@@ -40,8 +40,15 @@ def _pct_table(counts: pd.Series, total: int, label: str) -> str:
     return "\n".join(rows)
 
 
+def _coverage_note(n_labeled: int, n_collected: int | None) -> str:
+    if not n_collected or n_labeled >= n_collected:
+        return ""
+    return (f"> ⚠️ **Partial data:** {n_labeled} of {n_collected} collected reviews are classified so far "
+            f"(classification resumes on the next run). Numbers below cover classified reviews only.\n")
+
+
 def app_report(df: pd.DataFrame, app_name: str, client: LLMClient | None,
-               out_dir: Path = REPORTS_DIR) -> Path:
+               out_dir: Path = REPORTS_DIR, n_collected: int | None = None) -> Path:
     """Write reports/<app>_weekly_report.md with charts for one app."""
     s = an.summary(df)
     sl = slug(app_name)
@@ -61,6 +68,7 @@ def app_report(df: pd.DataFrame, app_name: str, client: LLMClient | None,
         f"# {app_name}: weekly review report",
         f"_App id `{df['app_id'].iloc[0]}` · reviews from {s['date_min']:%Y-%m-%d} to "
         f"{s['date_max']:%Y-%m-%d} · generated {datetime.now():%Y-%m-%d}_\n",
+        _coverage_note(s["n"], n_collected),
         "## At a glance\n",
         "| Reviews | Avg rating | Negative | Bugs | High severity | Mention crashes |",
         "|---:|---:|---:|---:|---:|---:|",
@@ -94,7 +102,8 @@ def app_report(df: pd.DataFrame, app_name: str, client: LLMClient | None,
     return path
 
 
-def comparison_report(df: pd.DataFrame, out_dir: Path = REPORTS_DIR) -> Path:
+def comparison_report(df: pd.DataFrame, out_dir: Path = REPORTS_DIR,
+                      collected: dict[str, int] | None = None) -> Path:
     """Write reports/comparison.md: side-by-side metrics, charts and data-driven findings."""
     apps = sorted(df["app_name"].unique())
     rows = []
@@ -102,7 +111,8 @@ def comparison_report(df: pd.DataFrame, out_dir: Path = REPORTS_DIR) -> Path:
         d = df[df["app_name"] == a]
         s = an.summary(d)
         top = ", ".join(i["issue"] for i in an.top_issues(d, k=3))
-        rows.append({"App": a, "Reviews": s["n"], "Avg rating": s["avg_rating"],
+        n_col = (collected or {}).get(a, s["n"])
+        rows.append({"App": a, "Reviews": s["n"] if n_col <= s["n"] else f"{s['n']} of {n_col} ⚠️", "Avg rating": s["avg_rating"],
                      "Negative": s["pct_negative"], "Bug reports": (d["category"] == "bug").mean(),
                      "Crash mentions": s["pct_crash"],
                      "Ads mentions": d["topics"].apply(lambda t: "ads" in t).mean(),
@@ -120,7 +130,7 @@ def comparison_report(df: pd.DataFrame, out_dir: Path = REPORTS_DIR) -> Path:
     findings = [
         f"- Most crash mentions: {best('Crash mentions')}; fewest: {best('Crash mentions', False)}.",
         f"- Most bug reports: {best('Bug reports')}.",
-        f"- Most negative sentiment: {best('Negative')}; most positive: {best('Negative', False)}.",
+        f"- Most negative sentiment: {best('Negative')}; least negative: {best('Negative', False)}.",
         f"- Most ad-related feedback: {best('Ads mentions')}.",
         f"- Highest average rating: **{t['Avg rating'].idxmax()}** ({t['Avg rating'].max():.2f} ★); "
         f"lowest: **{t['Avg rating'].idxmin()}** ({t['Avg rating'].min():.2f} ★).",
@@ -140,6 +150,8 @@ def comparison_report(df: pd.DataFrame, out_dir: Path = REPORTS_DIR) -> Path:
     md = [
         "# Cross-app comparison",
         f"_{len(df)} classified reviews · {', '.join(apps)} · generated {datetime.now():%Y-%m-%d}_\n",
+        ("> ⚠️ Some apps are only partly classified (marked ⚠️); their numbers may shift.\n"
+         if any("⚠️" in str(r["Reviews"]) for r in rows) else ""),
         "## Key findings\n", "_Computed directly from the data (not LLM-generated)._\n", *findings, "",
         "## Side by side\n", fmt.to_markdown(), "",
         f"![categories](charts/{c_cat.name})\n", f"![sentiment](charts/{c_sent.name})\n",
@@ -157,10 +169,12 @@ def generate_all(use_llm: bool = True) -> list[Path]:
     df = load_labeled()
     if df.empty:
         raise SystemExit("No classified reviews yet. Run classification first.")
+    collected = pd.read_csv(RAW_REVIEWS_CSV).groupby("app_name").size().to_dict()
     client = GeminiClient(model=get_insights_model_name()) if use_llm else None
-    paths = [app_report(df[df["app_name"] == a], a, client) for a in sorted(df["app_name"].unique())]
+    paths = [app_report(df[df["app_name"] == a], a, client, n_collected=collected.get(a))
+             for a in sorted(df["app_name"].unique())]
     if df["app_name"].nunique() > 1:
-        paths.append(comparison_report(df))
+        paths.append(comparison_report(df, collected=collected))
     return paths
 
 

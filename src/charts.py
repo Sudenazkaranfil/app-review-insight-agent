@@ -121,18 +121,14 @@ def sentiment_by_app(share: pd.DataFrame, path: Path) -> Path:
 
 def topic_heatmap(share: pd.DataFrame, path: Path) -> Path:
     """Heatmap: share of each app's problem reviews (bug/complaint) mentioning each topic."""
-    fig, ax = plt.subplots(figsize=(7.5, 0.42 * len(share) + 1.6))
-    im = ax.imshow(share.values, cmap="Blues", aspect="auto", vmin=0)
+    fig, ax = plt.subplots(figsize=(7.5, 0.48 * len(share) + 1.8))
+    ax.imshow(share.values, cmap="Blues", aspect="auto", vmin=0)
     ax.set_xticks(range(share.shape[1]), share.columns)
     ax.set_yticks(range(share.shape[0]), share.index)
     vmax = share.values.max() if share.size else 1
     for (y, x), v in pd.DataFrame(share.values).stack().items():
-        ax.text(x, y, f"{v:.0%}", ha="center", va="center", fontsize=9,
+        ax.text(x, y, f"{v:.0%}", ha="center", va="center", fontsize=9.5,
                 color="#ffffff" if v > vmax * 0.55 else INK)
-    ax.tick_params(axis="x", labeltop=True, labelbottom=False)
     _style(ax, "Problem topics by app", "Share of each app's bug + complaint reviews mentioning the topic")
     ax.spines["bottom"].set_visible(False)
-    ax.set_title("")
-    fig.suptitle("Problem topics by app", x=0.02, ha="left", fontsize=13, fontweight="bold", color=INK)
-    del im
     return _save(fig, path)
