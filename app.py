@@ -295,9 +295,12 @@ with tab_cmp:
                          "Negative": sa["pct_negative"], "Bugs": (d["category"] == "bug").mean(),
                          "Crashes": sa["pct_crash"], "Ads": d["topics"].apply(lambda t: "ads" in t).mean(),
                          "Top issue": (an.top_issues(d, k=1) or [{"issue": "-"}])[0]["issue"]})
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True, column_config={
-            c: st.column_config.ProgressColumn(c, format="percent", min_value=0, max_value=1)
-            for c in ["Negative", "Bugs", "Crashes", "Ads"]})
+        cmp = pd.DataFrame(rows)
+        pct_cols = ["Negative", "Bugs", "Crashes", "Ads"]
+        cmp[pct_cols] = (cmp[pct_cols] * 100).round()
+        st.dataframe(cmp, hide_index=True, use_container_width=True, column_config={
+            c: st.column_config.ProgressColumn(c, format="%d%%", min_value=0, max_value=100)
+            for c in pct_cols})
         c1, c2 = st.columns(2)
         cs = an.share_table(dc, "category").reset_index().melt(id_vars="category", var_name="app", value_name="share")
         fig = px.bar(cs, x="share", y="category", color="app", barmode="group", orientation="h",

@@ -139,15 +139,77 @@ Labeling instructions: [`docs/labeling_guide.md`](docs/labeling_guide.md).
 
 ## Results
 
-<!-- RESULTS -->
+> **Status:** 1,320 / 1,800 reviews are classified. The free Gemini tier allows 20 requests per model per
+> day, so the remaining Brawl Stars reviews finish on the next run (`python -m src.pipeline --steps classify report`).
+> The numbers below are updated after that run.
+
+### LLM vs. human labels
+
+50 reviews were sampled (stratified: 3 apps × 2 languages) and labeled by hand **without seeing the
+LLM's output**. Model: `gemini-3.7-flash`, batches of 120 reviews. Preliminary results on the
+35 sampled reviews classified so far:
+
+| Field | Accuracy | Cohen's κ | Notes |
+|---|---:|---:|---|
+| Category (5 classes) | **91.4%** | **0.86** | errors only on mixed "praise + criticism" reviews |
+| Sentiment (3 classes) | **91.4%** | **0.83** | `neutral` is the hardest class (recall 0.67) |
+
+What the disagreements show (full list in [`reports/evaluation.md`](reports/evaluation.md)):
+- All category errors are **mixed reviews** ("great game, but characters move slowly"): the human and
+  the model picked different halves of the same review. That boundary is also ambiguous for humans,
+  so it's a labeling-guideline issue more than a model failure.
+- No errors between clearly different classes (e.g. bug ↔ praise).
+
+### What the reports found
+
+From [`reports/comparison.md`](reports/comparison.md) (computed with pandas, not the LLM):
+
+- **Royal Match** has the most negative sentiment (33%) and a large **language gap: 51% of Turkish
+  reviews are negative vs. 15% of English ones**. Top issues: level difficulty / content (14% of all
+  reviews), monetization ("money trap", reduced gold rewards) and ads that don't match the gameplay.
+- **Critical Strike**'s problems are dominated by **monetization (42% of its bug + complaint
+  reviews)** and ads, more than technical issues.
+- **Brawl Stars** (partial data) shows the most bug reports (10%) and more matchmaking / balance
+  complaints, as expected for a competitive game.
+
+Per-app reports: [Critical Strike](reports/critical_strike_weekly_report.md) ·
+[Royal Match](reports/royal_match_weekly_report.md) · [Brawl Stars](reports/brawl_stars_weekly_report.md)
+
+![Topics by app](reports/charts/comparison_topics.png)
+
 
 ## Screenshots
 
-<!-- SCREENSHOTS -->
+| Overview | Top issues |
+|---|---|
+| ![Overview](docs/screenshots/overview.png) | ![Issues](docs/screenshots/issues.png) |
+| **Compare apps** | **Weekly report + AI suggestions** |
+| ![Compare](docs/screenshots/compare.png) | ![Report](docs/screenshots/report.png) |
+| **Reviews table** | |
+| ![Reviews](docs/screenshots/reviews.png) | |
+
+The sidebar search box finds any Google Play app by name; **Analyze** then collects, classifies and
+reports on it with a progress bar.
+
 
 ## Limitations
 
-<!-- LIMITATIONS -->
+- **Small evaluation sample.** 50 reviews labeled by one person: enough to catch systematic errors,
+  not to give tight confidence intervals. Topics and severity are not evaluated yet.
+- **Ambiguous classes.** Many reviews mix praise and criticism; the "most actionable wins" rule helps,
+  but humans also disagree on bug vs. complaint (e.g. "rewards not granted": a bug or a design choice?).
+- **Short reviews.** About a third of reviews are under 15 characters ("nice 👍"), which carry little
+  information beyond sentiment.
+- **Language filter is imperfect.** Google Play's language parameter is a hint: some reviews in the
+  "en" set are in other languages (e.g. Russian). The LLM handles them, but per-language stats are
+  approximate.
+- **Not a random sample of all users.** Newest reviews over a few weeks; review writers skew toward
+  very happy or very unhappy players, and star ratings can contradict the text ("5★: don't play this").
+- **Free-tier limits.** 20 requests/day per model; large batches make it fit but cost some
+  per-review attention, and runs can take more than one day.
+- **LLM suggestions are not facts.** They are generated from aggregated numbers and summaries, cited
+  where possible, and always labeled as AI-generated.
+
 
 ## Next steps
 
