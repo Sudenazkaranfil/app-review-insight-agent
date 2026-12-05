@@ -97,7 +97,8 @@ def is_retryable(exc: BaseException) -> bool:
     # Network-level failures (connection reset, read timeout, ...) from the stdlib or httpx.
     if isinstance(exc, (OSError, TimeoutError)):
         return True
-    return type(exc).__module__.split(".")[0] in {"httpx", "httpcore"}
+    module = type(exc).__module__.split(".")[0]
+    return module.startswith(("httpx", "httpcore"))  # also matches vendored names like httpx2
 
 
 def classify_batch(client: LLMClient, batch: pd.DataFrame, template: str) -> list[ReviewLabel]:
