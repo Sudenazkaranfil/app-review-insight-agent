@@ -1,0 +1,17 @@
+# Data collection
+google-play-scraper>=1.2.7
+# LLM
+google-genai>=1.0.0
+pydantic>=2.6
+python-dotenv>=1.0
+# Data / evaluation
+pandas>=2.2
+scikit-learn>=1.4
+PyYAML>=6.0
+tenacity>=8.2
+# Charts / UI
+matplotlib>=3.8
+plotly>=5.20
+streamlit>=1.35
+# Tests
+pytest>=8.0
