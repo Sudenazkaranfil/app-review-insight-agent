@@ -1,0 +1,16 @@
+# Apps to analyze. Any Google Play app id works.
+apps:
+  - id: com.critical.strike2
+    name: Critical Strike
+  - id: com.dreamgames.royalmatch
+    name: Royal Match
+  - id: com.supercell.brawlstars
+    name: Brawl Stars
+
+# Review languages to fetch, and the store country used for each one.
+languages:
+  tr: tr
+  en: us
+
+# Reviews per app per language (newest first).
+count: 300
