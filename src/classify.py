@@ -25,7 +25,7 @@ from src.schemas import ReviewLabel, parse_batch_response
 
 logger = logging.getLogger(__name__)
 
-BATCH_SIZE = 20
+BATCH_SIZE = 120  # free tier counts requests, not tokens: big batches stretch the daily quota
 MAX_CHARS = 1000  # long reviews are truncated to keep prompts small
 
 
@@ -89,6 +89,8 @@ def is_retryable(exc: BaseException) -> bool:
     """Retry rate limits, server errors and malformed model output; not permanent 4xx errors."""
     if isinstance(exc, (ValidationError, json.JSONDecodeError)):
         return True
+    if "PerDay" in str(exc) or "per day" in str(exc):
+        return False  # daily quota: waiting seconds won't help, resume tomorrow (cache keeps progress)
     code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
     if isinstance(code, int):
         return code in RETRYABLE_STATUS

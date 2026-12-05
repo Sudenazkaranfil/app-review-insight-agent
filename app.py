@@ -133,7 +133,10 @@ with st.sidebar:
             status.write("📝 Writing the weekly report…")
             get_data.clear()
             df_new = data()
-            app_report(df_new[df_new["app_id"] == picked["app_id"]], picked["title"], client)
+            from src.config import get_insights_model_name
+
+            app_report(df_new[df_new["app_id"] == picked["app_id"]], picked["title"],
+                       GeminiClient(model=get_insights_model_name()))
             status.update(label="Done ✅", state="complete")
             st.session_state["app"] = picked["title"]
         except Exception as exc:  # noqa: BLE001

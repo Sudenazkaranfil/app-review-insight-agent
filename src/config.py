@@ -20,7 +20,8 @@ LABELS_SAMPLE_CSV = DATA_DIR / "labels_sample.csv"
 
 load_dotenv(ROOT / ".env")
 
-DEFAULT_MODEL = "gemini-3.5-flash"
+DEFAULT_MODEL = "gemini-3.7-flash"
+DEFAULT_INSIGHTS_MODEL = "gemini-3.5-flash-lite"  # separate daily quota from classification
 
 
 def get_api_key() -> str:
@@ -36,6 +37,11 @@ def get_api_key() -> str:
 def get_model_name() -> str:
     """Return the Gemini model name (overridable via GEMINI_MODEL)."""
     return os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
+
+
+def get_insights_model_name() -> str:
+    """Model for the report suggestions (overridable via GEMINI_INSIGHTS_MODEL)."""
+    return os.getenv("GEMINI_INSIGHTS_MODEL", DEFAULT_INSIGHTS_MODEL)
 
 
 def setup_logging(level: int = logging.INFO) -> None:

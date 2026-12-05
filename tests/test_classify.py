@@ -66,3 +66,12 @@ def test_corrupt_cache_line_is_skipped(tmp_path):
     p = tmp_path / "c.jsonl"
     p.write_text('{"review_id": "a", "category": "bug"}\nnot json\n', encoding="utf-8")
     assert list(load_cache(p)) == ["a"]
+
+
+def test_daily_quota_is_not_retried(reviews, tmp_path):
+    exc = HTTPError(429)
+    exc.args = ("429 RESOURCE_EXHAUSTED quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier",)
+    llm = FakeLLM(fail_times=99, fail_exc=exc)
+    with pytest.raises(FatalLLMError):
+        classify_reviews(reviews, llm, cache_path=tmp_path / "c.jsonl")
+    assert llm.calls == 1

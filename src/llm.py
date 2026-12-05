@@ -22,7 +22,7 @@ class GeminiClient:
     """Google Gemini via the google-genai SDK, with JSON mode and simple client-side throttling."""
 
     def __init__(self, model: str | None = None, min_interval_s: float = 6.5,
-                 timeout_s: int = 120) -> None:
+                 timeout_s: int = 300) -> None:
         from google import genai  # imported lazily so tests don't need the SDK configured
         from google.genai import types
 

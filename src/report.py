@@ -17,7 +17,7 @@ import pandas as pd
 from src import analytics as an
 from src import charts
 from src.classify import load_labeled
-from src.config import CHARTS_DIR, REPORTS_DIR, setup_logging
+from src.config import CHARTS_DIR, REPORTS_DIR, get_insights_model_name, setup_logging
 from src.insights import AI_LABEL, build_data_block, generate_suggestions
 from src.llm import GeminiClient, LLMClient
 
@@ -157,7 +157,7 @@ def generate_all(use_llm: bool = True) -> list[Path]:
     df = load_labeled()
     if df.empty:
         raise SystemExit("No classified reviews yet. Run classification first.")
-    client = GeminiClient() if use_llm else None
+    client = GeminiClient(model=get_insights_model_name()) if use_llm else None
     paths = [app_report(df[df["app_name"] == a], a, client) for a in sorted(df["app_name"].unique())]
     if df["app_name"].nunique() > 1:
         paths.append(comparison_report(df))
