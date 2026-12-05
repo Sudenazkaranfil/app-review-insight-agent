@@ -20,7 +20,7 @@ LABELS_SAMPLE_CSV = DATA_DIR / "labels_sample.csv"
 
 load_dotenv(ROOT / ".env")
 
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash"
 
 
 def get_api_key() -> str:

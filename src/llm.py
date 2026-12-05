@@ -21,11 +21,15 @@ class LLMClient(Protocol):
 class GeminiClient:
     """Google Gemini via the google-genai SDK, with JSON mode and simple client-side throttling."""
 
-    def __init__(self, model: str | None = None, min_interval_s: float = 6.5) -> None:
+    def __init__(self, model: str | None = None, min_interval_s: float = 6.5,
+                 timeout_s: int = 120) -> None:
         from google import genai  # imported lazily so tests don't need the SDK configured
+        from google.genai import types
 
         self.model = model or get_model_name()
-        self._client = genai.Client(api_key=get_api_key())
+        # A request that hangs longer than this raises, and the caller's retry logic takes over.
+        self._client = genai.Client(api_key=get_api_key(),
+                                    http_options=types.HttpOptions(timeout=timeout_s * 1000))
         # Free tier allows ~10 requests/minute; spacing requests avoids most 429s up front.
         self.min_interval_s = min_interval_s
         self._last_call = 0.0

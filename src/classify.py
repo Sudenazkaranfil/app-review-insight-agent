@@ -14,7 +14,10 @@ from pathlib import Path
 from typing import Callable, Iterator
 
 import pandas as pd
-from tenacity import before_sleep_log, retry, stop_after_attempt, wait_exponential
+from pydantic import ValidationError
+from tenacity import (
+    before_sleep_log, retry, retry_if_exception, stop_after_attempt, wait_exponential,
+)
 
 from src.config import CLASSIFIED_JSONL, PROMPTS_DIR, RAW_REVIEWS_CSV, setup_logging
 from src.llm import GeminiClient, LLMClient
@@ -73,14 +76,35 @@ def build_prompt(batch: pd.DataFrame, template: str) -> str:
     return template.replace("{reviews_json}", json.dumps(items, ensure_ascii=False, indent=1))
 
 
+RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+RETRY_WAIT = wait_exponential(multiplier=2, min=4, max=60)  # 4s, 8s, 16s, ... capped at 60s
+RETRY_ATTEMPTS = 5
+
+
+class FatalLLMError(RuntimeError):
+    """An error that retrying will not fix (bad model name, invalid key, ...): stop the run."""
+
+
+def is_retryable(exc: BaseException) -> bool:
+    """Retry rate limits, server errors and malformed model output; not permanent 4xx errors."""
+    if isinstance(exc, (ValidationError, json.JSONDecodeError)):
+        return True
+    code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+    if isinstance(code, int):
+        return code in RETRYABLE_STATUS
+    name = type(exc).__name__.lower()
+    return isinstance(exc, (ConnectionError, TimeoutError)) or "timeout" in name or "connect" in name
+
+
 def classify_batch(client: LLMClient, batch: pd.DataFrame, template: str) -> list[ReviewLabel]:
     """Classify one batch, retrying with exponential backoff on API or validation errors."""
     prompt = build_prompt(batch, template)
     ids = batch["review_id"].tolist()
 
     @retry(
-        stop=stop_after_attempt(5),
-        wait=wait_exponential(multiplier=2, min=4, max=60),
+        retry=retry_if_exception(is_retryable),
+        stop=stop_after_attempt(RETRY_ATTEMPTS),
+        wait=RETRY_WAIT,
         before_sleep=before_sleep_log(logger, logging.WARNING),
         reraise=True,
     )
@@ -88,7 +112,12 @@ def classify_batch(client: LLMClient, batch: pd.DataFrame, template: str) -> lis
         text = client.generate_json(prompt, response_schema=list[ReviewLabel])
         return parse_batch_response(text, ids)
 
-    return _call()
+    try:
+        return _call()
+    except Exception as exc:
+        if not is_retryable(exc):
+            raise FatalLLMError(str(exc)) from exc
+        raise
 
 
 def classify_reviews(
@@ -117,6 +146,9 @@ def classify_reviews(
         batch = todo.iloc[idx]
         try:
             labels = classify_batch(client, batch, template)
+        except FatalLLMError:
+            logger.error("Non-retryable LLM error; stopping. Check GEMINI_MODEL / API key.")
+            raise
         except Exception as exc:  # noqa: BLE001 - keep going; failed batches retry next run
             logger.error("Batch %d/%d failed after retries: %s", i, len(batches), exc)
             if progress:
