@@ -15,3 +15,4 @@ plotly>=5.20
 streamlit>=1.35
 # Tests
 pytest>=8.0
+tabulate>=0.9
