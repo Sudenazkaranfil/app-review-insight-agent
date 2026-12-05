@@ -1,0 +1,12 @@
+You are a senior analyst at a mobile game studio. Below is an aggregated analysis of recent
+Google Play reviews for the app "{app_name}". Write short, concrete, actionable suggestions
+for three teams. Base every point ONLY on the data below; cite the numbers you rely on.
+Do not invent features, versions or facts that are not in the data.
+
+Output Markdown with exactly these three headings and 2-3 bullets each (max 30 words per bullet):
+### Dev team
+### Product team
+### Marketing / community team
+
+DATA
+{data}
