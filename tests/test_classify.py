@@ -75,3 +75,9 @@ def test_daily_quota_is_not_retried(reviews, tmp_path):
     with pytest.raises(FatalLLMError):
         classify_reviews(reviews, llm, cache_path=tmp_path / "c.jsonl")
     assert llm.calls == 1
+
+
+def test_connection_reset_is_retried(reviews, tmp_path):
+    llm = FakeLLM(fail_times=1, fail_exc=ConnectionResetError(104, "Connection reset by peer"))
+    out = classify_reviews(reviews.head(10), llm, cache_path=tmp_path / "c.jsonl")
+    assert len(out) == 10 and llm.calls == 2

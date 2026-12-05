@@ -94,8 +94,10 @@ def is_retryable(exc: BaseException) -> bool:
     code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
     if isinstance(code, int):
         return code in RETRYABLE_STATUS
-    name = type(exc).__name__.lower()
-    return isinstance(exc, (ConnectionError, TimeoutError)) or "timeout" in name or "connect" in name
+    # Network-level failures (connection reset, read timeout, ...) from the stdlib or httpx.
+    if isinstance(exc, (OSError, TimeoutError)):
+        return True
+    return type(exc).__module__.split(".")[0] in {"httpx", "httpcore"}
 
 
 def classify_batch(client: LLMClient, batch: pd.DataFrame, template: str) -> list[ReviewLabel]:
