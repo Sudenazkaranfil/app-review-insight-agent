@@ -1,5 +1,5 @@
 # Critical Strike: weekly review report
-_App id `com.critical.strike2` · reviews from 2026-10-24 to 2026-12-04 · generated 2026-12-05_
+_App id `com.critical.strike2` · reviews from 2026-10-24 to 2026-12-04 · generated 2026-12-06_
 
 
 ## At a glance

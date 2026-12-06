@@ -1,5 +1,5 @@
 # Royal Match: weekly review report
-_App id `com.dreamgames.royalmatch` · reviews from 2026-10-25 to 2026-12-04 · generated 2026-12-05_
+_App id `com.dreamgames.royalmatch` · reviews from 2026-10-25 to 2026-12-04 · generated 2026-12-06_
 
 
 ## At a glance

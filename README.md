@@ -139,26 +139,25 @@ Labeling instructions: [`docs/labeling_guide.md`](docs/labeling_guide.md).
 
 ## Results
 
-> **Status:** 1,320 / 1,800 reviews are classified. The free Gemini tier allows 20 requests per model per
-> day, so the remaining Brawl Stars reviews finish on the next run (`python -m src.pipeline --steps classify report`).
-> The numbers below are updated after that run.
-
 ### LLM vs. human labels
 
 50 reviews were sampled (stratified: 3 apps × 2 languages) and labeled by hand **without seeing the
-LLM's output**. Model: `gemini-3.7-flash`, batches of 120 reviews. Preliminary results on the
-35 sampled reviews classified so far:
+LLM's output**. Model: `gemini-3.7-flash`, batches of 120 reviews, all 1,800 reviews labeled by
+the same model.
 
 | Field | Accuracy | Cohen's κ | Notes |
 |---|---:|---:|---|
-| Category (5 classes) | **91.4%** | **0.86** | errors only on mixed "praise + criticism" reviews |
-| Sentiment (3 classes) | **91.4%** | **0.83** | `neutral` is the hardest class (recall 0.67) |
+| Category (5 classes) | **92.0%** (46/50) | **0.87** | all 4 bugs found (precision & recall 1.00) |
+| Sentiment (3 classes) | **92.0%** (46/50) | **0.85** | `neutral` is the hardest class (recall 0.57) |
 
 What the disagreements show (full list in [`reports/evaluation.md`](reports/evaluation.md)):
-- All category errors are **mixed reviews** ("great game, but characters move slowly"): the human and
-  the model picked different halves of the same review. That boundary is also ambiguous for humans,
-  so it's a labeling-guideline issue more than a model failure.
-- No errors between clearly different classes (e.g. bug ↔ praise).
+- 3 of the 4 category errors are **mixed reviews** ("great game, but characters move slowly"): the
+  human and the model picked different halves of the same review. The 4th is "nerf Edgar pls…":
+  complaint (human) vs. feature request (LLM). These boundaries are ambiguous for humans too, so they
+  point to the labeling guideline more than to model failures.
+- No confusion between clearly different classes (e.g. bug ↔ praise).
+- Caveat: bugs are rare (5–9% of reviews), so the sample holds only 4 of them. A per-class claim
+  about bugs needs a sample that oversamples predicted bugs (see Next steps).
 
 ### What the reports found
 
@@ -169,8 +168,10 @@ From [`reports/comparison.md`](reports/comparison.md) (computed with pandas, not
   reviews), monetization ("money trap", reduced gold rewards) and ads that don't match the gameplay.
 - **Critical Strike**'s problems are dominated by **monetization (42% of its bug + complaint
   reviews)** and ads, more than technical issues.
-- **Brawl Stars** (partial data) shows the most bug reports (10%) and more matchmaking / balance
-  complaints, as expected for a competitive game.
+- **Brawl Stars** has the most bug reports (9%) and the most high-severity problems (85); its top
+  issue is **matchmaking (31% of its bug + complaint reviews)**, plus brawler balance and server lag,
+  as expected for a competitive game. Its language gap is reversed: 39% of English vs. 21% of
+  Turkish reviews are negative.
 
 Per-app reports: [Critical Strike](reports/critical_strike_weekly_report.md) ·
 [Royal Match](reports/royal_match_weekly_report.md) · [Brawl Stars](reports/brawl_stars_weekly_report.md)
@@ -220,7 +221,8 @@ reports on it with a progress bar.
 - **Track issues across app versions:** `app_version` is already collected; compare issue rates
   before/after a release to catch regressions (e.g. crash mentions doubling on version X).
 - **Alerting:** notify when high-severity bug volume or negative share jumps week over week.
-- **Better verification:** a larger and double-labeled sample (inter-annotator agreement), and
+- **Better verification:** oversample rare classes (bugs) by predicted label, a larger and
+  double-labeled sample (inter-annotator agreement), and
   evaluating `topics` and `severity`, not only category and sentiment.
 - **Issue clustering:** group similar `summary_en` texts with embeddings to find specific issues
   ("rewards not granted after ads") rather than broad topics.

@@ -1,13 +1,12 @@
 # Brawl Stars: weekly review report
-_App id `com.supercell.brawlstars` · reviews from 2026-12-02 to 2026-12-04 · generated 2026-12-05_
+_App id `com.supercell.brawlstars` · reviews from 2026-11-28 to 2026-12-04 · generated 2026-12-06_
 
-> ⚠️ **Partial data:** 120 of 600 collected reviews are classified so far (classification resumes on the next run). Numbers below cover classified reviews only.
 
 ## At a glance
 
 | Reviews | Avg rating | Negative | Bugs | High severity | Mention crashes |
 |---:|---:|---:|---:|---:|---:|
-| 120 (tr: 120) | 4.34 ★ | 19% | 12 | 12 | 2% |
+| 600 (tr: 300, en: 300) | 3.90 ★ | 30% | 52 | 85 | 1% |
 
 ## Rating trend
 
@@ -15,7 +14,8 @@ _App id `com.supercell.brawlstars` · reviews from 2026-12-02 to 2026-12-04 · g
 
 | Week starting | Reviews | Avg rating | Negative |
 |---|---:|---:|---:|
-| 2026-11-30 | 120 | 4.34 | 19% |
+| 2026-11-23 | 63 | 3.41 | 41% |
+| 2026-11-30 | 537 | 3.96 | 29% |
 
 ## Categories
 
@@ -23,11 +23,11 @@ _App id `com.supercell.brawlstars` · reviews from 2026-12-02 to 2026-12-04 · g
 
 | Category | Reviews | Share |
 |---|---:|---:|
-| praise | 66 | 55% |
-| complaint | 25 | 21% |
-| bug | 12 | 10% |
-| other | 9 | 8% |
-| feature_request | 8 | 7% |
+| praise | 319 | 53% |
+| complaint | 180 | 30% |
+| bug | 52 | 9% |
+| feature_request | 31 | 5% |
+| other | 18 | 3% |
 
 ## Problem topics
 
@@ -39,59 +39,59 @@ _Topics mentioned in bug and complaint reviews (one review can mention several).
 
 _Ranked by severity-weighted volume (high = 3, medium = 2, low = 1)._
 
-### 1. complaint · content: 12 reviews (10%), 1 high severity, avg 3.0 ★
+### 1. complaint · matchmaking: 67 reviews (11%), 24 high severity, avg 1.7 ★
 
-> “sizin yapacağınız oyunun AMK gidin daha güzel oyunlar oynayın hiç dengeleme yok bu oyunda” (tr, 1★)  
-> → _The user furiously complains about a complete lack of balance in the game._
+> “I've been playing this game for 8 years now, from 2018 till today, and believe me when i tell you, this game instead of getting better with the updates, it gets worse and worse, and they use manipulation mechanics to…” (en, 1★)  
+> → _Veteran player is uninstalling due to predatory monetization, bad teammates, and counter matchups._
 
-> “oyun sikıcı hiç sarmiyor karakterleri bile alman gerekmiyor istediğin karakteri deneyebilirsin(istediğin kadar)” (tr, 1★)  
-> → _The user finds the game boring because brawlers can be tested freely._
+> “After playing 8 years,game is dying again. Matchmaking is broken a lot. Waiting time for game is taking longer and longer in any time playing. Playing against bots is impossible,they cheating or something. They asking…” (en, 1★)  
+> → _The long-time user criticizes matchmaking, greed, toxic atmosphere, and automated AI support._
 
-### 2. bug · other: 5 reviews (4%), 4 high severity, avg 2.8 ★
+### 2. complaint · content: 58 reviews (10%), 11 high severity, avg 2.5 ★
 
-> “yeni bir hesap açıyım dedim yedek ana hesabım gitti giremiyorum supercrll Id ye bağlı olmama rağmen oyuna 0 kupada başladım 100k vardı” (tr, 1★)  
-> → _The user lost their main account with 100k trophies after creating a backup account._
+> “this game is made by Supercell, look elsewhere. I cant even imagine there is a game on the entirety of the internet that is as unbalanced and unfair as this one, this is a team based strategy game where every single…” (en, 1★)  
+> → _User complains about terrible teammates and extreme brawler imbalance._
 
-> “çok iyi oyun ama oyunda hesabımı çaldılar hesabımı verir seler çok mutlu oluçam aydım kaan_5,, diye hatır lu yorumm” (tr, 5★)  
-> → _The user states their account was stolen and wants it recovered._
+> “oyun gerçekten çok kötü ama eşleştirme sistemi biraz daha adaletli olursa Bir de ben o kadar uğraştım efsanevi hediyesinde hiçbir şey çıkmadı ya hayal kırıklığı şansa bağlı biliyorum ama emeğimin karşılığını alamadım…” (tr, 2★)  
+> → _User criticizes unfair matchmaking and poor drop rates from legendary drops, deciding to quit._
 
-### 3. complaint · matchmaking: 5 reviews (4%), 1 high severity, avg 2.0 ★
+### 3. complaint · monetization: 36 reviews (6%), 15 high severity, avg 2.1 ★
 
-> “aşamalı oynuyorum benim takımıma hep kötü oyuncular geliyor ve karşı takım artık gezegenlere geçmiş ve güzel ounayanlar geliyor bu yüzden gizemliden elmas 1 e düştüm yani -1300 yedim 2 günde eşleşmede oyuncuların…” (tr, 2★)  
-> → _The user uninstalled the game due to unfair ranked matchmaking causing major rank loss._
+> “Developers allow people to cheat, force you to pay to play. Game = Garbage it has really gone downhill. Even worse after newest update. Gain 2 trophies for 2nd place with 10 eliminations but lose 11 for 3rd place smh.…” (en, 1★)  
+> → _User criticizes rampant cheating, pay-to-play mechanics, and unfair trophy losses after the update._
 
-> “güzel ama bilgi sayarda zor oynanıyo kaybedimde kupa ekziliyo bence onu kaldırmalılar bide eşit deyil yapay zekalara sırus falan veriyorlar bize ise kötü ama oyun mükemel” (tr, 5★)  
-> → _The user complains about PC controls, losing trophies, and unfair bot matches._
+> “terrible matchmaking. I play for fun, and the game decides, "yeah, a bad team and opposing tryhards are perfect!" Im also sure they said the matchmaking is "fixed." THEN TELL ME WHY I GET LOW TROPHY TEAMMATES THAT…” (en, 2★)  
+> → _The user criticizes terrible matchmaking, unfair lobbies, and random server lag._
 
-### 4. bug · servers_lag: 3 reviews (2%), 3 high severity, avg 1.0 ★
+### 4. complaint · other: 37 reviews (6%), 10 high severity, avg 2.2 ★
 
-> “bidaha girmeyin ben efsenevi açtım sonra bağlantızınız çekmiyo dedi sonra bastım sonr baktım evsanevi yok” (tr, 1★)  
-> → _The user lost a legendary reward after encountering a connection error._
+> “From 2024, used to be my favorite game but it becomes the worst one now. Trash grade matchmaking and support. Ignorance on loyal players suggestions and grief policy on afk disruptive players . Money digging by spending…” (en, 1★)  
+> → _The user complains about matchmaking, poor support, AFK players, and overpowered new brawlers._
 
-> “ateş ediyom etmiyo topu atıyom atmıyo vuruyom adamlar ölmüyo” (tr, 1★)  
-> → _The user complains that shooting and passing do not register and attacks do not kill._
+> “yaw kardeşim nwden yazdıgım herşey sansürleniyo ve 3 hesabım çalındı bu oyunu hiç sevöiyom elimde sadece 1 hesap kaldı onuda 2 güne bşr kullanıyorum ve bütün arkadaşlarımı çıkarttım yaw supercell neden bunu yapıyorsun…” (tr, 1★)  
+> → _User complains about chat censorship and having three accounts stolen._
 
-### 5. complaint · updates: 6 reviews (5%), 0 high severity, avg 3.7 ★
+### 5. complaint · updates: 23 reviews (4%), 8 high severity, avg 2.8 ★
 
-> “edgar main 6 yaşındaki çocukların beni vs ye davet etmesinden biktim neyse oyuna güncelleme getirelim sırf yenilik olsun diye oyunu zevksiz hale getirdiniz eskiden çok daha iyiydi godzilladan sonra bozdu bence…” (tr, 1★)  
-> → _The user complains that recent repetitive updates and events ruined the game._
+> “Getting worse with the new updates. The bloatware load of stuff is making the gameplay terrible. There're no network issues, yet the game loads slow, busy server response, while no other games show any slowdown. The app…” (en, 2★)  
+> → _The user complains about slow loading, bloated updates, and degraded server response over time._
 
-> “oyun eskiden cok iyiydi ama artık cok sacmalasti prestijler vb. seyler oyunu çok kotulestirdi ama bazenleri sariyor o yuzden 3▄︻̷̿┻̿═━一” (tr, 3★)  
-> → _The user complains that additions like prestige made the game worse._
+> “Seven years of loyalty have been flushed in the toilet because every lame patch update is just destroying the game. They are constantly pumping out brawlers that are not based on any skill whatsoever, with damaged…” (en, 2★)  
+> → _User criticizes updates for meta-destroying low-skill brawlers and persistent server lag._
 
 ## Suggestions for the teams
 
 > 🤖 **AI-generated** by an LLM from the aggregated data above. Review before acting on it.
 
 ### Dev team
-* Address the 3 high-severity server/lag issues by fixing connection errors that cause players to lose legendary rewards, and resolve input registration failures for shooting and passing.
-* Investigate the 4 high-severity account bugs, prioritizing fixes for players losing 100k trophy main accounts during backups and account theft recovery issues.
+* Address critical performance and server issues by investigating reports of server lag, slow loading, and bloated updates affecting 24 server lag and 17 performance reviews.
+* Fix system vulnerabilities linked to user reports of account security, specifically addressing the review mentioning three accounts stolen.
 
 ### Product team
-* Revise brawler testing mechanics, as reviews state the game feels boring because brawlers can be tested freely (flagged in 12 content complaints).
-* Address the 1 high-severity matchmaking complaint regarding unfair ranked matchmaking that causes major rank loss and uninstalls.
-* Review recent repetitive updates, events, and prestige additions cited in 6 complaints for ruining the game.
+* Overhaul the core matchmaking system to reduce unfair lobbies, counter matchups, and bad teammates cited across 71 matchmaking and 63 content reviews.
+* Rebalance gameplay and brawlers to mitigate extreme brawler imbalance and meta-destroying low-skill brawlers mentioned in content and update complaints.
+* Revise monetization and drop rates to address 42 complaints regarding pay-to-play mechanics, predatory monetization, and poor legendary drop rates causing veteran churn.
 
 ### Marketing / community team
-* Address the 12 content complaints regarding a complete lack of balance in the game to improve community sentiment.
-* Investigate player feedback regarding PC controls and unfair bot matches mentioned alongside trophy loss in matchmaking complaints.
+* Replace automated AI support with responsive human customer service to resolve recurring player frustrations with account security and support quality.
+* Implement stricter moderation guidelines or appeals processes to address complaints about chat censorship and toxic community atmosphere.
