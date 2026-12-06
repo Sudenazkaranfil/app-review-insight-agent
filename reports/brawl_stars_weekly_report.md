@@ -1,12 +1,12 @@
 # Brawl Stars: weekly review report
-_App id `com.supercell.brawlstars` · reviews from 2026-11-28 to 2026-12-04 · generated 2026-12-06_
+_App id `com.supercell.brawlstars` · reviews from 2026-11-29 to 2026-12-05 · generated 2026-12-06_
 
 
 ## At a glance
 
 | Reviews | Avg rating | Negative | Bugs | High severity | Mention crashes |
 |---:|---:|---:|---:|---:|---:|
-| 600 (tr: 300, en: 300) | 3.90 ★ | 30% | 52 | 85 | 1% |
+| 600 (tr: 300, en: 300) | 3.89 ★ | 30% | 53 | 79 | 2% |
 
 ## Rating trend
 
@@ -14,8 +14,8 @@ _App id `com.supercell.brawlstars` · reviews from 2026-11-28 to 2026-12-04 · g
 
 | Week starting | Reviews | Avg rating | Negative |
 |---|---:|---:|---:|
-| 2026-11-23 | 63 | 3.41 | 41% |
-| 2026-11-30 | 537 | 3.96 | 29% |
+| 2026-11-23 | 23 | 3.43 | 35% |
+| 2026-11-30 | 577 | 3.90 | 30% |
 
 ## Categories
 
@@ -23,11 +23,11 @@ _App id `com.supercell.brawlstars` · reviews from 2026-11-28 to 2026-12-04 · g
 
 | Category | Reviews | Share |
 |---|---:|---:|
-| praise | 319 | 53% |
-| complaint | 180 | 30% |
-| bug | 52 | 9% |
-| feature_request | 31 | 5% |
-| other | 18 | 3% |
+| praise | 324 | 54% |
+| complaint | 172 | 29% |
+| bug | 53 | 9% |
+| feature_request | 35 | 6% |
+| other | 16 | 3% |
 
 ## Problem topics
 
@@ -39,23 +39,23 @@ _Topics mentioned in bug and complaint reviews (one review can mention several).
 
 _Ranked by severity-weighted volume (high = 3, medium = 2, low = 1)._
 
-### 1. complaint · matchmaking: 67 reviews (11%), 24 high severity, avg 1.7 ★
+### 1. complaint · matchmaking: 61 reviews (10%), 21 high severity, avg 1.6 ★
 
 > “I've been playing this game for 8 years now, from 2018 till today, and believe me when i tell you, this game instead of getting better with the updates, it gets worse and worse, and they use manipulation mechanics to…” (en, 1★)  
 > → _Veteran player is uninstalling due to predatory monetization, bad teammates, and counter matchups._
 
-> “After playing 8 years,game is dying again. Matchmaking is broken a lot. Waiting time for game is taking longer and longer in any time playing. Playing against bots is impossible,they cheating or something. They asking…” (en, 1★)  
-> → _The long-time user criticizes matchmaking, greed, toxic atmosphere, and automated AI support._
-
-### 2. complaint · content: 58 reviews (10%), 11 high severity, avg 2.5 ★
-
 > “this game is made by Supercell, look elsewhere. I cant even imagine there is a game on the entirety of the internet that is as unbalanced and unfair as this one, this is a team based strategy game where every single…” (en, 1★)  
 > → _User complains about terrible teammates and extreme brawler imbalance._
+
+### 2. complaint · content: 51 reviews (8%), 8 high severity, avg 2.2 ★
 
 > “oyun gerçekten çok kötü ama eşleştirme sistemi biraz daha adaletli olursa Bir de ben o kadar uğraştım efsanevi hediyesinde hiçbir şey çıkmadı ya hayal kırıklığı şansa bağlı biliyorum ama emeğimin karşılığını alamadım…” (tr, 2★)  
 > → _User criticizes unfair matchmaking and poor drop rates from legendary drops, deciding to quit._
 
-### 3. complaint · monetization: 36 reviews (6%), 15 high severity, avg 2.1 ★
+> “Seven years of loyalty have been flushed in the toilet because every lame patch update is just destroying the game. They are constantly pumping out brawlers that are not based on any skill whatsoever, with damaged…” (en, 2★)  
+> → _User criticizes updates for meta-destroying low-skill brawlers and persistent server lag._
+
+### 3. complaint · monetization: 39 reviews (6%), 14 high severity, avg 1.9 ★
 
 > “Developers allow people to cheat, force you to pay to play. Game = Garbage it has really gone downhill. Even worse after newest update. Gain 2 trophies for 2nd place with 10 eliminations but lose 11 for 3rd place smh.…” (en, 1★)  
 > → _User criticizes rampant cheating, pay-to-play mechanics, and unfair trophy losses after the update._
@@ -63,21 +63,21 @@ _Ranked by severity-weighted volume (high = 3, medium = 2, low = 1)._
 > “terrible matchmaking. I play for fun, and the game decides, "yeah, a bad team and opposing tryhards are perfect!" Im also sure they said the matchmaking is "fixed." THEN TELL ME WHY I GET LOW TROPHY TEAMMATES THAT…” (en, 2★)  
 > → _The user criticizes terrible matchmaking, unfair lobbies, and random server lag._
 
-### 4. complaint · other: 37 reviews (6%), 10 high severity, avg 2.2 ★
+### 4. complaint · other: 34 reviews (6%), 8 high severity, avg 2.1 ★
+
+> “gereksiz bı uygulama olmaya başladı sildim” (tr, 1★)  
+> → _The user uninstalled the app because they feel it has become useless._
 
 > “From 2024, used to be my favorite game but it becomes the worst one now. Trash grade matchmaking and support. Ignorance on loyal players suggestions and grief policy on afk disruptive players . Money digging by spending…” (en, 1★)  
 > → _The user complains about matchmaking, poor support, AFK players, and overpowered new brawlers._
 
-> “yaw kardeşim nwden yazdıgım herşey sansürleniyo ve 3 hesabım çalındı bu oyunu hiç sevöiyom elimde sadece 1 hesap kaldı onuda 2 güne bşr kullanıyorum ve bütün arkadaşlarımı çıkarttım yaw supercell neden bunu yapıyorsun…” (tr, 1★)  
-> → _User complains about chat censorship and having three accounts stolen._
+### 5. complaint · servers_lag: 18 reviews (3%), 12 high severity, avg 1.4 ★
 
-### 5. complaint · updates: 23 reviews (4%), 8 high severity, avg 2.8 ★
+> “2019'dan beridir internet sorununu gideremediniz üstüne bi de fps sorunu gelmiş. Son model telefon kullanıyoruz Shelly ultisinde oyun donuyor eleniyoruz böyle şey mi olur?” (tr, 1★)  
+> → _User complains about ongoing internet lag and FPS drops during Shelly's super on flagship devices._
 
 > “Getting worse with the new updates. The bloatware load of stuff is making the gameplay terrible. There're no network issues, yet the game loads slow, busy server response, while no other games show any slowdown. The app…” (en, 2★)  
 > → _The user complains about slow loading, bloated updates, and degraded server response over time._
-
-> “Seven years of loyalty have been flushed in the toilet because every lame patch update is just destroying the game. They are constantly pumping out brawlers that are not based on any skill whatsoever, with damaged…” (en, 2★)  
-> → _User criticizes updates for meta-destroying low-skill brawlers and persistent server lag._
 
 ## By app version
 
@@ -85,22 +85,22 @@ _Most-reviewed versions (≥15 reviews). A jump in bugs or crashes on a new vers
 
 | Version | Reviews | Avg rating | Negative | Bugs | Crash mentions |
 |---|---:|---:|---:|---:|---:|
-| 70.888 | 369 | 3.88 | 30% | 8% | 1% |
-| 70.877 | 16 | 4.12 | 19% | 6% | 0% |
+| 70.888 | 359 | 3.92 | 28% | 8% | 1% |
+| 70.877 | 17 | 4.18 | 18% | 6% | 0% |
 
 ## Suggestions for the teams
 
 > 🤖 **AI-generated** by an LLM from the aggregated data above. Review before acting on it.
 
 ### Dev team
-* Address critical performance and server issues by investigating reports of server lag, slow loading, and bloated updates affecting 24 server lag and 17 performance reviews.
-* Fix system vulnerabilities linked to user reports of account security, specifically addressing the review mentioning three accounts stolen.
+* Address servers and performance by fixing internet lag, FPS drops during Shelly's super on flagship devices, and degraded server response (12 high-severity out of 18 complaints).
+* Investigate crash and stability reports to resolve problems tied to the 9 crash reviews and general bug reports out of the 53 total bug mentions.
 
 ### Product team
-* Overhaul the core matchmaking system to reduce unfair lobbies, counter matchups, and bad teammates cited across 71 matchmaking and 63 content reviews.
-* Rebalance gameplay and brawlers to mitigate extreme brawler imbalance and meta-destroying low-skill brawlers mentioned in content and update complaints.
-* Revise monetization and drop rates to address 42 complaints regarding pay-to-play mechanics, predatory monetization, and poor legendary drop rates causing veteran churn.
+* Overhaul matchmaking and balance to fix terrible teammates, counter matchups, and brawler imbalance cited in 61 reviews (21 high-severity).
+* Address 14 high-severity monetization complaints by reviewing pay-to-play mechanics, predatory monetization, and poor legendary drop rates that are driving veteran players to quit.
+* Rebalance updates and low-skill brawlers that currently destroy the meta, as noted in content complaints (51 reviews, 8 high-severity).
 
 ### Marketing / community team
-* Replace automated AI support with responsive human customer service to resolve recurring player frustrations with account security and support quality.
-* Implement stricter moderation guidelines or appeals processes to address complaints about chat censorship and toxic community atmosphere.
+* Engage the community regarding player churn, addressing frustrations over updates, unfair trophy losses, poor support, and AFK players mentioned in complaint data.
+* Communicate upcoming fixes for the 79 high-severity problems identified across 600 reviews to reassure the player base and improve the 3.89/5 rating.

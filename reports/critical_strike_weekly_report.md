@@ -1,12 +1,12 @@
 # Critical Strike: weekly review report
-_App id `com.critical.strike2` · reviews from 2026-10-24 to 2026-12-04 · generated 2026-12-06_
+_App id `com.critical.strike2` · reviews from 2026-10-25 to 2026-12-05 · generated 2026-12-06_
 
 
 ## At a glance
 
 | Reviews | Avg rating | Negative | Bugs | High severity | Mention crashes |
 |---:|---:|---:|---:|---:|---:|
-| 600 (tr: 300, en: 300) | 4.06 ★ | 23% | 29 | 60 | 2% |
+| 600 (tr: 300, en: 300) | 4.05 ★ | 24% | 30 | 63 | 2% |
 
 ## Rating trend
 
@@ -14,13 +14,13 @@ _App id `com.critical.strike2` · reviews from 2026-10-24 to 2026-12-04 · gener
 
 | Week starting | Reviews | Avg rating | Negative |
 |---|---:|---:|---:|
-| 2026-10-19 | 13 | 3.77 | 23% |
+| 2026-10-19 | 1 | 1.00 | 100% |
 | 2026-10-26 | 50 | 4.08 | 24% |
 | 2026-11-02 | 39 | 3.95 | 21% |
-| 2026-11-09 | 101 | 4.34 | 16% |
+| 2026-11-09 | 93 | 4.30 | 17% |
 | 2026-11-16 | 157 | 4.06 | 24% |
 | 2026-11-23 | 127 | 4.15 | 20% |
-| 2026-11-30 | 113 | 3.79 | 30% |
+| 2026-11-30 | 133 | 3.79 | 30% |
 
 ## Categories
 
@@ -28,11 +28,11 @@ _App id `com.critical.strike2` · reviews from 2026-10-24 to 2026-12-04 · gener
 
 | Category | Reviews | Share |
 |---|---:|---:|
-| praise | 398 | 66% |
-| complaint | 140 | 23% |
-| bug | 29 | 5% |
-| feature_request | 18 | 3% |
-| other | 15 | 2% |
+| praise | 395 | 66% |
+| complaint | 144 | 24% |
+| bug | 30 | 5% |
+| feature_request | 20 | 3% |
+| other | 11 | 2% |
 
 ## Problem topics
 
@@ -44,7 +44,7 @@ _Topics mentioned in bug and complaint reviews (one review can mention several).
 
 _Ranked by severity-weighted volume (high = 3, medium = 2, low = 1)._
 
-### 1. complaint · monetization: 66 reviews (11%), 28 high severity, avg 1.9 ★
+### 1. complaint · monetization: 68 reviews (11%), 31 high severity, avg 1.8 ★
 
 > “BE WARNED. This is a pay to win game once you pass a certain level. No matter what you have upgraded (character, guns, armor), fathel (who oversees game) will NERF it so it becomes useless and you need to upgrade…” (en, 1★)  
 > → _User warns against pay-to-win mechanics and developers nerfing upgraded items every season._
@@ -52,7 +52,7 @@ _Ranked by severity-weighted volume (high = 3, medium = 2, low = 1)._
 > “Completely pay to win game. Greedy developers making op guns to destroy the game and the freaking mods with attitude treating players like animals.” (en, 1★)  
 > → _User complains about pay-to-win mechanics, overpowered guns, greedy developers, and rude moderators._
 
-### 2. complaint · ads: 54 reviews (9%), 15 high severity, avg 2.2 ★
+### 2. complaint · ads: 55 reviews (9%), 14 high severity, avg 2.3 ★
 
 > “oyun tamamen para tuzağı para vermezseniz sizi çok üst seviyedeki oyuncularla eşleştiriyor ve öldürmeniz imkansız hale geliyor ve oyunu inanılmaz zevksiz kılıyor.ayrıca sürekli reklam çıkıyor ve şunu satın al bunu satın…” (tr, 1★)  
 > → _User complains about pay-to-win mechanics, unfair matchmaking against high-tier players, and constant ads._
@@ -76,7 +76,7 @@ _Ranked by severity-weighted volume (high = 3, medium = 2, low = 1)._
 > “The main problem that I faced is matchmaking issue..I competed (lvl 24) with lvl 40-50 players..Rewards should be costly enough that gameplay can be fair.A lvl 10 player has a better arsenal than me (24) bcz of low…” (en, 2★)  
 > → _User considers uninstalling due to unfair matchmaking, laggy scopes, too many ads, and cheap pay-to-win resources._
 
-### 5. complaint · other: 15 reviews (2%), 2 high severity, avg 1.6 ★
+### 5. complaint · other: 16 reviews (3%), 2 high severity, avg 1.6 ★
 
 > “Don't bother to download. It's not What the ads said. I flag as inappropriate.” (en, 1★)  
 > → _User warns not to download because the game does not match its advertisements._
@@ -90,9 +90,9 @@ _Most-reviewed versions (≥15 reviews). A jump in bugs or crashes on a new vers
 
 | Version | Reviews | Avg rating | Negative | Bugs | Crash mentions |
 |---|---:|---:|---:|---:|---:|
-| 15.055 | 314 | 4.30 | 18% | 3% | 2% |
-| 15.107 | 60 | 3.98 | 25% | 3% | 2% |
-| 15.008 | 54 | 4.22 | 20% | 4% | 0% |
+| 15.055 | 307 | 4.29 | 18% | 3% | 2% |
+| 15.107 | 78 | 3.95 | 26% | 3% | 1% |
+| 15.008 | 44 | 4.14 | 23% | 5% | 0% |
 | 15.052 | 40 | 4.22 | 15% | 10% | 2% |
 
 ## Suggestions for the teams
@@ -100,13 +100,13 @@ _Most-reviewed versions (≥15 reviews). A jump in bugs or crashes on a new vers
 > 🤖 **AI-generated** by an LLM from the aggregated data above. Review before acting on it.
 
 ### Dev team
-- Fix crashes affecting post-game ad views, which caused 15 reviews (14 high severity) and prevent players from making progress and claiming rewards.
-- Resolve ad-induced redirects and app restarts cited in crash and ad reviews; 54 ad complaints include 15 high-severity issues.
+* Fix the 15 crash reports tied to post-game ads, where 14 are high severity and force game restarts or block reward delivery.
+* Resolve performance issues causing laggy scopes reported alongside unfair matchmaking (18 reviews, 7 high severity) and general performance complaints (15 reviews).
 
 ### Product team
-- Rebalance monetization and gun upgrades to address 66 complaints (28 high severity) regarding pay-to-win mechanics and seasonal nerfs to upgraded items.
-- Fix unfair matchmaking systems to resolve 18 complaints (7 high severity) about matches against high-tier players, bad spawns, and unbalanced gameplay.
+* Address monetization (73 problem topics) and aggressive ads (63 problem topics), specifically reviewing complaints about pay-to-win mechanics and nerfed items (68 reviews, 31 high severity).
+* Rebalance matchmaking (19 problem topics), addressing unfair matching against high-tier players and bad spawns mentioned in 18 reviews (7 high severity).
 
 ### Marketing / community team
-- Update promotional creatives to stop misrepresenting the game, as noted in complaints ("game does not match its advertisements") within the 15 "other" complaints.
-- Address player feedback and moderate community channels to counter reviews citing greedy developers and rude moderators within the 71 monetization complaints.
+* Align promotional content with actual gameplay, addressing complaints that the game does not match its advertisements (16 reviews in the "other" category).
+* Update customer service contact details to resolve player complaints regarding out-of-service phone numbers (16 reviews in the "other" category).
