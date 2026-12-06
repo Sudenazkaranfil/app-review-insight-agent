@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Iterator
@@ -78,7 +79,8 @@ def build_prompt(batch: pd.DataFrame, template: str) -> str:
 
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 RETRY_WAIT = wait_exponential(multiplier=2, min=4, max=60)  # 4s, 8s, 16s, ... capped at 60s
-RETRY_ATTEMPTS = 5
+# Unattended runs (CI) can afford to wait out longer demand spikes: set LLM_RETRY_ATTEMPTS=8.
+RETRY_ATTEMPTS = int(os.getenv("LLM_RETRY_ATTEMPTS", "5"))
 
 
 class FatalLLMError(RuntimeError):
