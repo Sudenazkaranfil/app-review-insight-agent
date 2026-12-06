@@ -43,6 +43,8 @@ flowchart LR
     F --> R[reports/*_weekly_report.md<br/>reports/comparison.md]
     F --> I[insights.py<br/>AI suggestions, cached]
     E --> S[app.py<br/>Streamlit dashboard]
+    E --> N[notify.py<br/>Slack digest + spike alerts]
+    W[GitHub Actions<br/>every Monday] -.runs.-> B
     C --> L[sample_labels.py] --> H[(labels_sample.csv<br/>human labels)]
     H --> X[evaluate.py] --> Y[reports/evaluation.md]
     E --> X
@@ -57,7 +59,9 @@ flowchart LR
 | `src/sample_labels.py` / `src/evaluate.py` | Stratified human-labeling sample; accuracy, precision/recall, kappa, confusion matrix, disagreements |
 | `src/analytics.py` | Pure pandas aggregations shared by reports and UI |
 | `src/report.py` / `src/charts.py` / `src/insights.py` | Markdown reports, matplotlib charts, AI suggestions |
-| `src/pipeline.py` | CLI entry point: collect → classify → report |
+| `src/notify.py` | Weekly Slack digest with per-language week-over-week changes and spike alerts |
+| `src/pipeline.py` | CLI entry point: collect → classify → report → notify |
+| `.github/workflows/weekly.yml` | Scheduled weekly run that commits refreshed data and reports |
 | `app.py` | Streamlit dashboard |
 
 ### Output schema (per review)
@@ -130,6 +134,9 @@ python -m src.report                        # or --no-llm to skip AI suggestions
 
 # Dashboard
 streamlit run app.py
+
+# Slack digest (prints the message if SLACK_WEBHOOK_URL is not set)
+python -m src.notify --dry-run
 
 # Tests (no API calls)
 pytest -q
@@ -212,18 +219,46 @@ reports on it with a progress bar.
   where possible, and always labeled as AI-generated.
 
 
+## Automation: weekly runs, Slack digest, version tracking
+
+**Scheduled weekly runs.** [`.github/workflows/weekly.yml`](.github/workflows/weekly.yml) runs every
+Monday (and on demand via *Run workflow*): tests → collect → classify (only uncached reviews) →
+reports → Slack digest, then commits the refreshed `data/` and `reports/` back to the repo. Because
+the cache makes every step idempotent, a weekly run only pays for the new reviews.
+Setup: add `GEMINI_API_KEY` (and optionally `SLACK_WEBHOOK_URL`) under
+*Settings → Secrets and variables → Actions*.
+
+**Slack digest with spike alerts.** `python -m src.notify` (or the pipeline's `notify` step) posts one
+section per app: last-7-day volume and rating, negative and bug share per language with the change vs.
+the previous week, the week's top issues, and a 🚨 alert when a share rises by ≥10 percentage points
+(only when both weeks have ≥20 reviews). Without `SLACK_WEBHOOK_URL` it prints the message;
+`--dry-run` always prints.
+
+```text
+*Royal Match*: 349 reviews in the last 7 days, avg 4.08★
+• [en] negative 15% · bugs 1% · n=300
+• [tr] negative 55% (+12 pp) · bugs 6% (+2 pp) · n=49
+• Top issues this week: complaint · content (29), complaint · monetization (25), complaint · ads (28)
+🚨 Spike: [tr] negative reviews up from 43% to 55%
+```
+
+Week-over-week numbers are computed **per language on purpose**. Each language's "newest N reviews"
+covers a different time span (English Royal Match reviews fit in 5 days, Turkish ones span 6 weeks),
+so pooling languages turned a change in *language mix* into a fake 24-point "improvement"
+(Simpson's paradox). Per language, the real signal shows up: Turkish negativity is rising.
+
+**Tracking issues across app versions.** Each weekly report has a *By app version* table
+(reviews, rating, negative / bug / crash share per version), so a regression on a new release shows
+up as a jump in its row.
+
 ## Next steps
 
-- **Scheduled weekly runs:** the pipeline is idempotent, so a cron job or GitHub Action
-  (`python -m src.pipeline`) can refresh data and reports every Monday.
-- **Slack / email delivery:** post the "At a glance" table and top issues to a team channel, with a
-  link to the full report.
-- **Track issues across app versions:** `app_version` is already collected; compare issue rates
-  before/after a release to catch regressions (e.g. crash mentions doubling on version X).
-- **Alerting:** notify when high-severity bug volume or negative share jumps week over week.
 - **Better verification:** oversample rare classes (bugs) by predicted label, a larger and
-  double-labeled sample (inter-annotator agreement), and
-  evaluating `topics` and `severity`, not only category and sentiment.
+  double-labeled sample (inter-annotator agreement), and evaluating `topics` and `severity`, not
+  only category and sentiment.
 - **Issue clustering:** group similar `summary_en` texts with embeddings to find specific issues
   ("rewards not granted after ads") rather than broad topics.
+- **Time-based collection:** fetch all reviews since the last run (instead of the newest N per
+  language) so every language covers the same period.
+- **Storage:** move from CSV/JSONL to a database (e.g. SQLite/BigQuery) once history grows.
 - **More stores:** add the App Store with the same schema.
