@@ -89,3 +89,39 @@ def topic_share_by_app(df: pd.DataFrame) -> pd.DataFrame:
     totals = d.groupby("app_name").size()
     counts = d.explode("topics").groupby(["topics", "app_name"]).size().unstack(fill_value=0)
     return (counts / totals).fillna(0).sort_values(by=list(counts.columns), ascending=False)
+
+
+def week_over_week(df: pd.DataFrame, days: int = 7) -> dict:
+    """Compare the last `days` days with the `days` before them (relative to the newest review).
+
+    Returns counts and rates for both periods; rates are None when a period has no reviews
+    (apps with many reviews per day may not have a full previous week in the newest-N window).
+    """
+    end = df["date"].max()
+    cur = df[df["date"] > end - pd.Timedelta(days=days)]
+    prev = df[(df["date"] <= end - pd.Timedelta(days=days)) & (df["date"] > end - pd.Timedelta(days=2 * days))]
+
+    def stats(d: pd.DataFrame) -> dict:
+        if d.empty:
+            return {"n": 0, "avg_rating": None, "pct_negative": None, "pct_bug": None}
+        return {"n": len(d), "avg_rating": d["rating"].mean(),
+                "pct_negative": (d["sentiment"] == "negative").mean(),
+                "pct_bug": (d["category"] == "bug").mean()}
+
+    return {"current": stats(cur), "previous": stats(prev), "end": end}
+
+
+def by_version(df: pd.DataFrame, min_reviews: int = 15, k: int = 6) -> pd.DataFrame:
+    """Per app version (most reviewed first): reviews, avg rating, negative share, bug share, crash share."""
+    d = df.dropna(subset=["app_version"])
+    if d.empty:
+        return pd.DataFrame()
+    g = d.groupby("app_version")
+    out = pd.DataFrame({
+        "reviews": g.size(),
+        "avg_rating": g["rating"].mean(),
+        "pct_negative": g["sentiment"].apply(lambda s: (s == "negative").mean()),
+        "pct_bug": g["category"].apply(lambda s: (s == "bug").mean()),
+        "pct_crash": g["topics"].apply(lambda t: t.apply(lambda x: "crashes" in x).mean()),
+    })
+    return out[out["reviews"] >= min_reviews].sort_values("reviews", ascending=False).head(k)

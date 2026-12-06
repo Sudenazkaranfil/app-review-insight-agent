@@ -91,6 +91,15 @@ def app_report(df: pd.DataFrame, app_name: str, client: LLMClient | None,
         for e in issue["examples"]:
             md.append(f"> “{_quote(e['text'])}” ({e['language']}, {e['rating']}★)  \n"
                       f"> → _{e['summary_en']}_\n")
+    versions = an.by_version(df)
+    if not versions.empty:
+        md += ["## By app version\n",
+               "_Most-reviewed versions (≥15 reviews). A jump in bugs or crashes on a new version "
+               "points to a regression._\n",
+               "| Version | Reviews | Avg rating | Negative | Bugs | Crash mentions |",
+               "|---|---:|---:|---:|---:|---:|",
+               *[f"| {v} | {int(r.reviews)} | {r.avg_rating:.2f} | {r.pct_negative:.0%} | {r.pct_bug:.0%} | "
+                 f"{r.pct_crash:.0%} |" for v, r in versions.iterrows()], ""]
     md.append("## Suggestions for the teams\n")
     sugg = generate_suggestions(
         app_name, build_data_block(app_name, s, cats.to_dict(), topics.to_dict(), issues), client)

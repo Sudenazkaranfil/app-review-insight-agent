@@ -84,6 +84,18 @@ _Ranked by severity-weighted volume (high = 3, medium = 2, low = 1)._
 > “Uzun zaman oynadıktan sonra oyunu sildim. Sinir bozucu bir zaman sonra. Yüklemeyin sakın” (tr, 1★)  
 > → _Uninstalled the game after playing for a long time, calling it frustrating._
 
+## By app version
+
+_Most-reviewed versions (≥15 reviews). A jump in bugs or crashes on a new version points to a regression._
+
+| Version | Reviews | Avg rating | Negative | Bugs | Crash mentions |
+|---|---:|---:|---:|---:|---:|
+| 40700.0 | 268 | 4.04 | 24% | 2% | 0% |
+| 39781.0 | 73 | 3.32 | 53% | 16% | 14% |
+| 40220.0 | 59 | 3.80 | 32% | 8% | 2% |
+| 39933.0 | 42 | 3.71 | 33% | 17% | 5% |
+| 38911.0 | 30 | 4.20 | 23% | 7% | 3% |
+
 ## Suggestions for the teams
 
 > 🤖 **AI-generated** by an LLM from the aggregated data above. Review before acting on it.

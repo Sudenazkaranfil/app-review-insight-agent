@@ -79,6 +79,15 @@ _Ranked by severity-weighted volume (high = 3, medium = 2, low = 1)._
 > “Seven years of loyalty have been flushed in the toilet because every lame patch update is just destroying the game. They are constantly pumping out brawlers that are not based on any skill whatsoever, with damaged…” (en, 2★)  
 > → _User criticizes updates for meta-destroying low-skill brawlers and persistent server lag._
 
+## By app version
+
+_Most-reviewed versions (≥15 reviews). A jump in bugs or crashes on a new version points to a regression._
+
+| Version | Reviews | Avg rating | Negative | Bugs | Crash mentions |
+|---|---:|---:|---:|---:|---:|
+| 70.888 | 369 | 3.88 | 30% | 8% | 1% |
+| 70.877 | 16 | 4.12 | 19% | 6% | 0% |
+
 ## Suggestions for the teams
 
 > 🤖 **AI-generated** by an LLM from the aggregated data above. Review before acting on it.

@@ -84,6 +84,17 @@ _Ranked by severity-weighted volume (high = 3, medium = 2, low = 1)._
 > “Müşteri hizmetleri numaranız kullanılmıyor zahmet edin muhatap bulalım bir numara yazın kullanılan ...!” (tr, 5★)  
 > → _User complains that the customer service phone number is out of service._
 
+## By app version
+
+_Most-reviewed versions (≥15 reviews). A jump in bugs or crashes on a new version points to a regression._
+
+| Version | Reviews | Avg rating | Negative | Bugs | Crash mentions |
+|---|---:|---:|---:|---:|---:|
+| 15.055 | 314 | 4.30 | 18% | 3% | 2% |
+| 15.107 | 60 | 3.98 | 25% | 3% | 2% |
+| 15.008 | 54 | 4.22 | 20% | 4% | 0% |
+| 15.052 | 40 | 4.22 | 15% | 10% | 2% |
+
 ## Suggestions for the teams
 
 > 🤖 **AI-generated** by an LLM from the aggregated data above. Review before acting on it.

@@ -19,10 +19,11 @@ from src.classify import classify_reviews
 from src.collect import DEFAULT_COUNTRY, AppSpec, CollectConfig, collect, load_config
 from src.config import RAW_REVIEWS_CSV, setup_logging
 from src.llm import GeminiClient
+from src.notify import notify
 from src.report import generate_all
 
 logger = logging.getLogger("pipeline")
-STEPS = ["collect", "classify", "report"]
+STEPS = ["collect", "classify", "report", "notify"]
 
 
 def main() -> None:
@@ -46,18 +47,21 @@ def main() -> None:
         cfg.count = args.count
 
     if "collect" in args.steps:
-        logger.info("Step 1/3: collecting reviews for %d app(s)", len(cfg.apps))
+        logger.info("Step 1/4: collecting reviews for %d app(s)", len(cfg.apps))
         collect(cfg)
     if "classify" in args.steps:
-        logger.info("Step 2/3: classifying")
+        logger.info("Step 2/4: classifying")
         df = pd.read_csv(RAW_REVIEWS_CSV)
         client = GeminiClient()
         out = classify_reviews(df, client, limit=args.limit, model_name=client.model)
         logger.info("%d / %d reviews labeled", len(out), len(df))
     if "report" in args.steps:
-        logger.info("Step 3/3: writing reports")
+        logger.info("Step 3/4: writing reports")
         for path in generate_all(use_llm=not args.no_llm):
             logger.info("  %s", path)
+    if "notify" in args.steps:
+        logger.info("Step 4/4: Slack digest")
+        notify()
 
 
 if __name__ == "__main__":
