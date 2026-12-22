@@ -1,25 +1,26 @@
 # Cross-app comparison
-_1799 classified reviews · Brawl Stars, Critical Strike, Royal Match · generated 2026-12-15_
+_911 classified reviews · Brawl Stars, Critical Strike, Royal Match · generated 2026-12-22_
 
+> ⚠️ Some apps are only partly classified (marked ⚠️); their numbers may shift.
 
 ## Key findings
 
 _Computed directly from the data (not LLM-generated)._
 
-- Most crash mentions: **Brawl Stars** (3%); fewest: **Royal Match** (2%).
-- Most bug reports: **Brawl Stars** (11%).
-- Most negative sentiment: **Royal Match** (47%); least negative: **Critical Strike** (25%).
+- Most crash mentions: **Royal Match** (4%); fewest: **Brawl Stars** (0%).
+- Most bug reports: **Royal Match** (9%).
+- Most negative sentiment: **Royal Match** (56%); least negative: **Brawl Stars** (25%).
 - Most ad-related feedback: **Critical Strike** (10%).
-- Highest average rating: **Critical Strike** (4.02 ★); lowest: **Royal Match** (3.28 ★).
-- Biggest language gap: **Royal Match**, negative share en: 35% vs tr: 59%.
+- Highest average rating: **Brawl Stars** (4.75 ★); lowest: **Royal Match** (3.17 ★).
+- Biggest language gap: **Royal Match**, negative share en: 24% vs tr: 61%.
 
 ## Side by side
 
-| App             |   Reviews |   Avg rating | Negative   | Bug reports   | Crash mentions   | Ads mentions   |   High severity | Top 3 issues                                                       |
-|:----------------|----------:|-------------:|:-----------|:--------------|:-----------------|:---------------|----------------:|:-------------------------------------------------------------------|
-| Brawl Stars     |       599 |         3.82 | 31%        | 11%           | 3%               | 1%             |              71 | complaint · matchmaking, complaint · content, complaint · other    |
-| Critical Strike |       600 |         4.02 | 25%        | 4%            | 2%               | 10%            |              63 | complaint · monetization, complaint · ads, complaint · matchmaking |
-| Royal Match     |       600 |         3.28 | 47%        | 6%            | 2%               | 10%            |              96 | complaint · content, complaint · monetization, complaint · ads     |
+| App             | Reviews       |   Avg rating | Negative   | Bug reports   | Crash mentions   | Ads mentions   |   High severity | Top 3 issues                                                       |
+|:----------------|:--------------|-------------:|:-----------|:--------------|:-----------------|:---------------|----------------:|:-------------------------------------------------------------------|
+| Brawl Stars     | 4 of 600 ⚠️   |         4.75 | 25%        | 0%            | 0%               | 0%             |               0 | complaint · other                                                  |
+| Critical Strike | 579 of 600 ⚠️ |         3.96 | 27%        | 3%            | 2%               | 10%            |              65 | complaint · monetization, complaint · ads, complaint · matchmaking |
+| Royal Match     | 328 of 600 ⚠️ |         3.17 | 56%        | 9%            | 4%               | 7%             |              70 | complaint · content, complaint · monetization, complaint · updates |
 
 ![categories](charts/comparison_categories.png)
 
