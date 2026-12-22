@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 
 import pandas as pd
 
@@ -55,6 +56,12 @@ def main() -> None:
         client = GeminiClient()
         out = classify_reviews(df, client, limit=args.limit, model_name=client.model)
         logger.info("%d / %d reviews labeled", len(out), len(df))
+        if len(out) < len(df):
+            msg = (f"{len(df) - len(out)} of {len(df)} reviews are not classified yet "
+                   "(API quota or temporary API errors); reports use the classified ones.")
+            logger.warning(msg)
+            if os.getenv("GITHUB_ACTIONS") == "true":
+                print(f"::warning title=Partial classification::{msg}")  # shows on the run page
     if "report" in args.steps:
         logger.info("Step 3/4: writing reports")
         for path in generate_all(use_llm=not args.no_llm):

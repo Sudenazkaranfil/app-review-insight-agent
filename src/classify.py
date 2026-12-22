@@ -87,11 +87,19 @@ class FatalLLMError(RuntimeError):
     """An error that retrying will not fix (bad model name, invalid key, ...): stop the run."""
 
 
+class DailyQuotaExceeded(FatalLLMError):
+    """The API's requests-per-day limit is used up: stop classifying, keep what is done."""
+
+
+def is_daily_quota(exc: BaseException) -> bool:
+    return "PerDay" in str(exc) or "per day" in str(exc)
+
+
 def is_retryable(exc: BaseException) -> bool:
     """Retry rate limits, server errors and malformed model output; not permanent 4xx errors."""
     if isinstance(exc, (ValidationError, json.JSONDecodeError)):
         return True
-    if "PerDay" in str(exc) or "per day" in str(exc):
+    if is_daily_quota(exc):
         return False  # daily quota: waiting seconds won't help, resume tomorrow (cache keeps progress)
     code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
     if isinstance(code, int):
@@ -122,6 +130,8 @@ def classify_batch(client: LLMClient, batch: pd.DataFrame, template: str) -> lis
     try:
         return _call()
     except Exception as exc:
+        if is_daily_quota(exc):
+            raise DailyQuotaExceeded(str(exc)) from exc
         if not is_retryable(exc):
             raise FatalLLMError(str(exc)) from exc
         raise
@@ -153,6 +163,12 @@ def classify_reviews(
         batch = todo.iloc[idx]
         try:
             labels = classify_batch(client, batch, template)
+        except DailyQuotaExceeded:
+            # Not a bug: the free tier allows a fixed number of requests per day. Keep what is
+            # classified so far; the remaining reviews stay uncached and are picked up next run.
+            logger.warning("Daily API quota reached at batch %d/%d; the remaining reviews "
+                           "will be classified on the next run.", i, len(batches))
+            break
         except FatalLLMError:
             logger.error("Non-retryable LLM error; stopping. Check GEMINI_MODEL / API key.")
             raise

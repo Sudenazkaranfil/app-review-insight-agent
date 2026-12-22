@@ -88,8 +88,10 @@ flowchart LR
    soon as it succeeds. Re-runs only send reviews that are not cached, so a crash, a rate limit or a
    weekly re-run never pays twice.
 3. **Error-aware retries.** Rate limits (429), server errors (5xx), network resets and invalid model
-   output are retried with exponential backoff. Permanent errors (wrong model, bad key) and the
-   *daily* quota stop the run immediately instead of burning time and quota.
+   output are retried with exponential backoff. Permanent errors (wrong model, bad key) stop the
+   run. When the *daily* quota runs out, classification stops without retrying, the reports are
+   still built from the reviews classified so far, and the rest are picked up on the next run (the
+   weekly workflow then shows a "Partial classification" warning instead of failing).
 4. **Batch size chosen from the quota, not by habit.** The free tier counts *requests per day*, not
    tokens. Batches of 120 reviews classify all 1,800 reviews in 15 requests with a single model, so
    all labels come from one consistent model.
